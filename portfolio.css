@@ -31,7 +31,7 @@ button[aria-pressed=true],button:hover{color:var(--ink);box-shadow:0 1px}
 .work[open]>summary:after{content:'−'}
 .work b{font-size:clamp(21px,2.25vw,32px);letter-spacing:-.05em;font-weight:500}
 .work em{font:normal 15px Pretendard,sans-serif;color:var(--soft)}
-.body{max-width:735px;margin:0 5% 50px 9%}
+.body{margin:0 0 50px 9%}
 .body p,blockquote{margin:15px 0}
 blockquote{border-left:1px solid #999;padding-left:20px;color:#474743}
 table{width:100%;border-collapse:collapse;text-align:left;font-size:14px}
@@ -41,7 +41,7 @@ figure{margin:22px 0}figure img{display:block;width:100%}
 .pair{display:flex;gap:2%;max-width:540px}.pair img{width:49%}
 figcaption{margin-top:8px}
 .row,.grid:not(#highlights){display:grid;grid-template-columns:32% 1fr;padding:24px 0;gap:16px}
-.row p{max-width:685px;color:#53534f}
+.row p{color:#53534f}
 h3{font-size:21px;font-weight:550;letter-spacing:-.045em}
 .grid:not(#highlights){grid-template-columns:1fr 1fr}
 ul{list-style:none;padding:0}li{border-top:1px solid var(--line);padding:10px 0}
@@ -85,7 +85,7 @@ button{font-size:13px}.filters{gap:14px}
 .bio img{width:100%;height:auto}
 .bio h3{font-size:32px;line-height:1.25;font-weight:620}
 .bio h3 span{margin-left:9px;font-size:20px;letter-spacing:-.03em;font-weight:420;color:var(--soft)}
-.bio p{max-width:650px;margin:18px 0 24px;color:#45484d}
+.bio p{margin:18px 0 24px;color:#45484d}
 dl{display:grid;grid-template-columns:110px 1fr;gap:10px;margin:0;padding-top:20px;border-top:1px solid var(--line)}
 dt{color:var(--soft)}dd{margin:0}
 @media(max-width:700px){
@@ -195,7 +195,7 @@ header .lead br{display:inline}
 .long .beat{align-items:start}
 .long h4{margin:0 0 14px;font-size:24px;font-weight:600;letter-spacing:-.045em}
 .long h4 span{display:block;margin-bottom:6px}
-.chapter .lead{max-width:720px;margin:0 0 26px}
+.chapter .lead{margin:0 0 26px}
 .chapter figure{margin:0}
 .scroll{overflow-x:auto;overscroll-behavior-x:contain}
 .flow.wide{max-width:none;min-width:860px}
@@ -215,3 +215,12 @@ header .lead br{display:inline}
 .flow .grid{stroke:#e2e5ea}
 @media(max-width:820px){.toc{gap:6px 18px;font-size:13px}.long .beat,.chapter{padding:32px 0}.long h4{font-size:21px}.long .beat figure{order:2}}
 @media(max-width:940px){.chapter .scroll+figcaption:before{content:"그림을 옆으로 밀어 보세요. ";color:var(--blue)}}
+
+/* Prompt study */
+.flow .q2{fill:#dbe5fb;stroke:var(--blue)}.flow .tag{fill:var(--blue);stroke:none}.flow .tag2{fill:#fff;stroke:#19212d}
+.flow text.w{fill:#fff;font-weight:600;font-size:13px}.flow text.w2{font-weight:600;font-size:13px}
+.flow .det2{fill:none;stroke:#19212d;stroke-width:2;stroke-dasharray:6 5}.flow .thr{stroke:#19212d;stroke-dasharray:4 4}
+.flow .lnb{stroke:var(--blue);stroke-width:2}.flow .lnk{stroke:#19212d;stroke-width:2}.flow .dk{fill:#19212d;stroke:none}
+.long .tests{width:100%;min-width:620px}
+.story p,.story li,.body p{text-wrap:pretty}
+.long .note{font-size:14px;color:#5b5f66;margin:14px 0 0}
