@@ -181,3 +181,8 @@ header .lead br{display:inline}
 .flow .ck{stroke:var(--blue);stroke-dasharray:4 3}
 .flow marker .b{fill:var(--blue)}
 .flow .s{font-size:11px;fill:var(--soft)}
+.beat .wide{display:block;width:100%;aspect-ratio:12/7;object-fit:cover}
+.flow .b{font-weight:600}
+.bars{stroke:none}
+.bars .g{fill:#b4bac4}.bars .u,.bars .u3{fill:var(--blue)}.bars rect.u{fill:#b4bac4}.bars .u2{fill:#7f9ce4}
+.bars text[text-anchor=start]{text-anchor:start}.bars text[text-anchor=end]{text-anchor:end}
