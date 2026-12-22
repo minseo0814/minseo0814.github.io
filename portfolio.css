@@ -186,3 +186,32 @@ header .lead br{display:inline}
 .bars{stroke:none}
 .bars .g{fill:#b4bac4}.bars .u,.bars .u3{fill:var(--blue)}.bars rect.u{fill:#b4bac4}.bars .u2{fill:#7f9ce4}
 .bars text[text-anchor=start]{text-anchor:start}.bars text[text-anchor=end]{text-anchor:end}
+
+/* Long project story */
+.toc{display:flex;flex-wrap:wrap;gap:8px 26px;padding:4px 0 18px;font-size:14px}
+.toc a{color:var(--soft)}.toc a:hover{color:var(--blue)}
+.toc span,.long h4 span{font:12px var(--mono);color:var(--blue);margin-right:8px;letter-spacing:.04em}
+.long .beat,.chapter{border-top:1px solid var(--line);padding:44px 0;scroll-margin-top:86px}
+.long .beat{align-items:start}
+.long h4{margin:0 0 14px;font-size:24px;font-weight:600;letter-spacing:-.045em}
+.long h4 span{display:block;margin-bottom:6px}
+.chapter .lead{max-width:720px;margin:0 0 26px}
+.chapter figure{margin:0}
+.scroll{overflow-x:auto;overscroll-behavior-x:contain}
+.flow.wide{max-width:none;min-width:860px}
+.cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:24px 34px;margin-top:28px}
+.cols b{display:block;font-size:18px;font-weight:600;letter-spacing:-.03em}
+.cols p{margin:5px 0 0;font-size:15px;color:#45484d}
+.long table{margin-bottom:16px}
+.flow .h{font-size:17px;font-weight:600}
+.flow .pi{fill:none;stroke:#aab1bc}.flow .lane{fill:#f7f8fa;stroke:none}.flow .dash{fill:#f7f8fa}
+.flow .frame{fill:none;stroke:#19212d}.flow .det{fill:none;stroke:var(--blue);stroke-width:2}
+.flow .node{fill:#fff;stroke:#19212d}.flow .on{fill:#e9effc;stroke:var(--blue)}
+.flow .track{fill:#edeff3;stroke:none}.flow .bar{fill:var(--blue);stroke:none}.flow .bar0{fill:#b4bac4;stroke:none}
+.flow .screen{fill:#f7f8fa;stroke:#19212d}
+.flow .err{stroke:#8fa8e6;stroke-width:1.6}.flow .tg{fill:#fff;stroke:#19212d;stroke-width:1.6}.flow .pd{fill:var(--blue);stroke:none}
+.flow .bone{stroke:#19212d;stroke-width:3;stroke-linecap:round}.flow .head{fill:#fff;stroke:#19212d;stroke-width:3}.flow .jt{fill:#19212d;stroke:none}
+.flow .tick{fill:#b4bac4;stroke:none}.flow .b2{fill:#9db4ec}.flow .b3{fill:#5f83de}.flow .b4{fill:var(--blue)}
+.flow .grid{stroke:#e2e5ea}
+@media(max-width:820px){.toc{gap:6px 18px;font-size:13px}.long .beat,.chapter{padding:32px 0}.long h4{font-size:21px}.long .beat figure{order:2}}
+@media(max-width:940px){.chapter .scroll+figcaption:before{content:"그림을 옆으로 밀어 보세요. ";color:var(--blue)}}
