@@ -331,7 +331,7 @@ const plan=[ // 제목, 설명, 머무는 시간
   ['2026 세계장관포럼','인천국제공항 주요 인사 의전',6.2],
   ['','',6.0],
   ['KAUVOY','자율주행 장애물 회피 · MPPI와 Frenet 비교',6.2],
-  ['ROBOTIS 현장실습','로봇 자동화 셀의 HMI와 PLC 통신 연결',6.2]]
+  ['ROBOTIS 인턴','로봇 자동화 셀의 HMI와 PLC 통신 연결',6.2]]
 const N=plan.length, LOOP=SP*N, starts=[];let total=0;for(const p of plan){starts.push(total);total+=p[2]+WALK}
 function travel(t){const r=.6,u=clamp(t,0,WALK),v=1/(WALK-r) // 부드럽게 출발하고 멈춤
   const a=u<r?v*(u*u/(2*r)):u>WALK-r?1-v*((WALK-u)**2/(2*r)):v*(u-r/2);return[a*SP,clamp(min(u,WALK-u)/r)]}
