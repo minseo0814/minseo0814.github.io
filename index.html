@@ -6,7 +6,7 @@
 <meta name="description" content="김민서의 엔지니어링 포트폴리오. 자율주행 경로계획, 임베디드 AI, 컴퓨터비전, 항공전자 프로젝트와 실험 기록.">
 <title>김민서 · Minseo Kim — Engineering Portfolio</title>
 <link rel="preload" as="font" type="font/woff2" crossorigin href="fonts/pretendard/PretendardVariable.woff2">
-<link rel="stylesheet" href="portfolio.css?v=10">
+<link rel="stylesheet" href="portfolio.css?v=11">
 </head>
 <body id="home">
 <nav><div class="wrap"><a class="brand" href="#home" aria-label="김민서 홈">MK</a>
@@ -60,31 +60,44 @@
 <div class="beat"><figure><a href="galaga/"><img src="images/work/galaga.png" alt="갤러그 개선판을 브라우저에서 실행한 화면"></a><figcaption>2026년 개선판. 누르면 바로 해볼 수 있습니다.</figcaption></figure>
 <div><h4>이후</h4><p>당시 보고서에 다음 과제로 적은 GUI 확장과 리팩터링을 2026년에 이어서 진행했습니다. 게임 규칙을 화면과 입력에서 분리해 같은 C 코드가 콘솔과 브라우저에서 실행됩니다.</p>
 <footer><a href="galaga/">게임 해보기 ↗</a>　<a href="https://github.com/minseo0814/console-galaga">전체 코드 ↗</a></footer></div></div></div></details></article>
-<article data-kind="solo"><details class="work"><summary><span>02</span><b>멀티미디어공학<small>컬러 영상 복원 · 2025.10.15 – 11.16</small></b><em>1인 프로젝트</em></summary><div class="body">
+<article data-kind="team"><details class="work"><summary><span>02</span><b>디지털시스템설계<small>FPGA 멀티모드 시계 · 2024.11.12 – 12.03</small></b><em>3인 팀 · 시계와 전체 통합 담당</em></summary><div class="body story">
+<div class="beat"><figure><div class="duo"><video src="images/work/fpga-demo.mp4" poster="images/work/fpga-poster.jpg" autoplay muted loop playsinline aria-label="물체를 옮기자 모니터의 거리 숫자가 07에서 12로 바뀌는 시연"></video><img src="images/work/fpga-clock.jpg" alt="알람 시각이 되어 LED 네 개가 켜진 DE10-Lite 보드"></div><figcaption>초음파로 잰 거리를 모니터에 표시한 모습과 알람이 울린 보드</figcaption></figure>
+<div><h4>의도</h4><p>시계, 초음파 거리 측정, 모니터 출력을 DE10-Lite 보드 하나에 담고 스위치로 전환하는 회로를 Verilog로 설계했습니다.</p>
+<p>세 명이 모듈을 나눠 만들었고, 저는 시계·스톱워치·타이머·알람 모듈과 전체를 하나로 합치는 최상위 모듈을 맡았습니다.</p></div></div>
+<div class="beat"><figure><svg class="flow" viewBox="0 0 470 400" role="img" aria-label="최상위 모듈 구조. 스위치 9번과 8번으로 입력을 세 모듈 중 하나에 보내고 그 모듈의 출력을 선택한다. 50MHz 클럭은 세 모듈에 직접 연결된다."><defs><marker id="fb" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L8 4L0 8z"/></marker><marker id="fc" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto"><path class="b" d="M0 0L8 4L0 8z"/></marker></defs><path class="q" d="M92 96l34 22v176l-34 22z"/><path class="q" d="M394 96l-34 22v176l34 22z"/><text x="109" y="211">분배</text><text x="377" y="211">선택</text><path d="M126 156H142V96H172" marker-end="url(#fb)"/><path d="M126 206H172" marker-end="url(#fb)"/><path d="M126 256H142V316H172" marker-end="url(#fb)"/><path d="M326 105H343V156H360M326 206H360M326 307H343V256H360"/><rect class="mine" x="172" y="70" width="154" height="66"/><text x="249" y="99">시계</text><text class="s" x="249" y="118">시계·스톱워치·타이머·알람</text><rect x="172" y="172" width="154" height="66"/><text x="249" y="201">초음파</text><text class="s" x="249" y="220">트리거·에코 시간 측정</text><rect x="172" y="274" width="154" height="66"/><text x="249" y="303">VGA</text><text class="s" x="249" y="322">동기 신호·숫자 ROM</text><text x="30" y="171">SW</text><path d="M52 166H92" marker-end="url(#fb)"/><text x="30" y="211">KEY</text><path d="M52 206H92" marker-end="url(#fb)"/><text x="30" y="251">Echo</text><path d="M52 246H92" marker-end="url(#fb)"/><path d="M394 146H424" marker-end="url(#fb)"/><text x="445" y="151">HEX</text><path d="M394 186H424" marker-end="url(#fb)"/><text x="445" y="191">LED</text><path d="M394 226H424" marker-end="url(#fb)"/><text x="445" y="231">VGA</text><path d="M394 266H424" marker-end="url(#fb)"/><text x="445" y="271">Trig</text><text x="33" y="383">50MHz</text><path class="ck" d="M60 378H158V122"/><path class="ck" d="M158 122H172" marker-end="url(#fc)"/><path class="ck" d="M158 224H172" marker-end="url(#fc)"/><path class="ck" d="M158 326H172" marker-end="url(#fc)"/><text class="l" x="290" y="383">클럭은 세 모듈에 항상 직접 연결</text><path class="ck" d="M109 40V107M377 40V107M109 40H377"/><text class="l" x="243" y="30">SW[9:8] 모드 선택</text></svg><figcaption>최상위 모듈의 구조. 이 통합 구조와 파란 면의 시계 모듈을 직접 설계했습니다.</figcaption></figure>
+<div><h4>설계와 해결</h4><ol>
+<li><b>세 모듈이 같은 스위치와 화면을 쓴다</b>모드 스위치에 따라 입력을 한 모듈에만 보내고, 그 모듈의 출력만 핀에 연결했습니다. 쓰지 않는 숫자판은 껐습니다.</li>
+<li><b>다른 모드로 바꿔도 시계는 가야 한다</b>클럭은 나누지 않고 모든 모듈에 직접 연결했습니다. 거리를 재는 동안에도 시간은 계속 흐릅니다.</li>
+<li><b>버튼 하나로 네 기능을 시작하고 멈춘다</b>10ms 간격으로 버튼을 읽어 떨림을 거르고, 기능마다 실행 상태를 따로 저장했습니다.</li>
+</ol></div></div>
+<div class="beat"><figure><img src="images/work/fpga-distance.jpg" alt="줄자 옆에 놓은 상자까지의 거리를 초음파로 재어 보드에 09로 표시한 모습"><figcaption>줄자로 약 9cm 떨어뜨린 상자를 09로 측정</figcaption></figure>
+<div><h4>결과</h4><p>일곱 기능을 네 가지 모드로 통합해 보드에서 모두 동작시켰습니다. 초음파 거리는 3, 6, 9cm에서 1cm 이내 오차로 측정됐습니다.</p>
+<table><tbody><tr><th>회로 사용량</th><td>1,091 LE · 전체의 2%</td></tr><tr><th>최대 동작 주파수</th><td>115.09 MHz · 요구 50 MHz</td></tr><tr><th>Setup 여유</th><td>11.311 ns</td></tr></tbody></table>
+<footer>Verilog · Quartus Prime · ModelSim · DE10-Lite</footer></div></div></div></details></article>
+<article data-kind="solo"><details class="work"><summary><span>03</span><b>멀티미디어공학<small>컬러 영상 복원 · 2025.10.15 – 11.16</small></b><em>1인 프로젝트</em></summary><div class="body">
 <figure><div class="pair"><img src="images/work/bayer.png" alt="잡음이 있는 Bayer 단독 복원"><img src="images/work/fusion.png" alt="밝기 영상을 결합한 결과"></div><figcaption>과제 당시 비교　 Bayer 단독 21.73 dB · 밝기 결합 27.50 dB</figcaption></figure>
 <p>GRBG 센서 샘플링을 구현하고 보간과 잡음 제거 순서를 비교했습니다. 기존 실험에서는 처리 순서와 입력 정보가 모두 달라, 이후에는 같은 컬러 복원 결과에 밝기 정보만 추가해 다시 비교했습니다.</p>
 <blockquote>보고서 예시 이미지 한 장에 잡음을 바꿔 5회 측정했습니다. 평균 PSNR은 30.71에서 34.79 dB로 높아졌습니다.</blockquote>
 <details><summary>코드 검증과 복원 한계</summary>OpenCV로 8×8 DCT를 수행하고 손실된 계수를 추정했습니다. RGB 채널 순서와 스플라인 추정값이 복사본에만 저장되는 오류를 수정했습니다. 예시 이미지에서 스플라인은 19.70 dB로 0 채우기 21.58 dB보다 낮았습니다.</details>
 <footer><a href="https://github.com/minseo0814/multimedia-image-processing">구현·테스트 ↗</a>　<a href="https://github.com/minseo0814/multimedia-image-processing/blob/main/docs/fusion-results.csv">측정 데이터 ↗</a></footer></div></details></article>
-<article data-kind="lead team"><details class="work"><summary><span>03</span><b>항공드론 캡스톤디자인<small>SIM · Smart Interactive Mirror</small></b><em>3인 팀 · 팀장</em></summary><div class="body">
+<article data-kind="lead team"><details class="work"><summary><span>04</span><b>항공드론 캡스톤디자인<small>SIM · Smart Interactive Mirror</small></b><em>3인 팀 · 팀장</em></summary><div class="body">
 <p>얼굴·시선·운동 인식 기능을 Raspberry Pi 4B에 통합했습니다. 멀티스레딩으로 기능별 처리를 분리한 뒤에도 화면이 늦게 반응해, 사용자 접근에 따라 해상도와 처리 빈도를 바꾸는 4단계 파이프라인을 설계했습니다.</p>
 <blockquote>관찰 시간의 86.8%가 대기 상태였던 환경에서 평균 CPU 사용률은 12.4%였습니다. 모든 기능을 계속 실행할 때보다 50.5% 낮았습니다.</blockquote>
 <details><summary>인식 실험과 처리 단계</summary>대기 상태에서는 32×32 해상도로 2초에 한 번 움직임을 확인합니다. 사람이 접근하면 감지와 얼굴 인식을 거쳐 640×480, 30 fps로 전환합니다. 팀의 얼굴 인식 실험에서는 12명이 416회 시도해 참양성률 92.1%를 기록했습니다.</details>
 <footer><a href="https://github.com/minseo0814/SIM-PROJECT">구현 코드 ↗</a>　<a href="https://github.com/minseo0814/SIM-PROJECT/blob/main/docs/RESULTS.md">검증 결과 ↗</a></footer></div></details></article>
-<article id="kauvoy" data-kind="lead team"><details class="work"><summary><span>04</span><b>KAUVOY AI<small>자율주행 경로계획 · 2025.12 –</small></b><em>AI Mission 팀장</em></summary><div class="body">
+<article id="kauvoy" data-kind="lead team"><details class="work"><summary><span>05</span><b>KAUVOY AI<small>자율주행 경로계획 · 2025.12 –</small></b><em>AI Mission 팀장</em></summary><div class="body">
 <p>2026 대학생 AI·SW 모빌리티 경진대회를 준비하며 AI·Mission팀을 이끌었습니다. MGeo 도로망에서 Dijkstra로 전역 경로를 만들고, LiDAR 관심 영역을 추려 MPPI로 장애물 회피 경로를 생성했습니다.</p>
 <p>제어팀의 LTV-MPC와 경로를 연동하고 GPS 음영 구간 주행도 구현했습니다.</p>
 <table><thead><tr><th>경로계획</th><th>평균 계산 시간</th><th>횡방향 RMS 오차</th></tr></thead><tbody><tr><td>Frenet</td><td>8.74 ms</td><td>0.174 m</td></tr><tr><td>MPPI</td><td>206.76 ms</td><td>0.092 m</td></tr></tbody></table><blockquote>시뮬레이션에서 MPPI의 횡방향 RMS 오차가 Frenet보다 작았지만 평균 계산 시간은 더 길었습니다. 제어기에 새 경로를 전달할 수 있는 주기가 중요한 선택 조건이었습니다.</blockquote>
 <footer>ROS · MORAI · LiDAR · MPPI · LTV-MPC</footer></div></details></article>
-<article data-kind="solo"><details class="work"><summary><span>05</span><b>컴퓨터비전<small>Grounding DINO · 2026.04.06 – 05.22</small></b><em>1인 프로젝트</em></summary><div class="body">
+<article data-kind="solo"><details class="work"><summary><span>06</span><b>컴퓨터비전<small>Grounding DINO · 2026.04.06 – 05.22</small></b><em>1인 프로젝트</em></summary><div class="body">
 <figure><a href="images/work/bus-scenes.jpg"><img src="images/work/bus-scenes.jpg" alt="bus. person. 입력에 대한 런던과 서울의 탐지 결과"></a><figcaption>같은 문구로 런던에서 12개, 서울에서 1개가 검출된 사례</figcaption></figure>
 <p>서울에서 촬영한 사진 9장과 COCO 예시를 사용했습니다. 같은 주차장 사진에서 car는 6개, vehicle은 0개가 나온 이유를 살펴보려고 최종 출력 쿼리 900개의 점수를 비교했습니다.</p>
 <blockquote>vehicle의 최고점은 약 0.18이었습니다. 이 경우 탐지 기준을 0.35에서 0.30으로 낮춰도 통과하는 후보가 없습니다.</blockquote>
 <details><summary>실패 사례와 발표 기록</summary>사진에 없는 빨간 차와 파란 차를 각각 요청해도 박스가 4개씩 남았습니다. 색상 조건까지 충족했는지 확인하려면 실제 차량의 색과 위치를 대조해야 합니다. 2026년 6월 1일 발표했습니다.</details>
 <footer><a href="https://github.com/minseo0814/GroundingDINO-PromptSensitivity">실험 사진·노트북 ↗</a></footer></div></details></article>
-<article data-kind="lead team"><details class="work"><summary><span>06</span><b>항공ICT공학<small>ADS-B 실시간 항공기 추적</small></b><em>4인 팀 · 팀장</em></summary><div class="body">
+<article data-kind="lead team"><details class="work"><summary><span>07</span><b>항공ICT공학<small>ADS-B 실시간 항공기 추적</small></b><em>4인 팀 · 팀장</em></summary><div class="body">
 <p>팀에서 RTL-SDR로 1090 MHz 항공 신호를 수신하고 Mode S DF17 메시지와 CPR 좌표를 해독해 항공기 위치를 복원했습니다. 데이터를 SQLite에 저장하고 FastAPI와 WebSocket으로 전달해 Leaflet 지도에 표시했습니다.</p><footer>RTL-SDR · SQLite · FastAPI · WebSocket</footer></div></details></article>
-<article data-kind="team"><div class="work"><div class="plain"><span>07</span><b>디지털시스템설계<small>전공 프로젝트</small></b><em>3인 팀 · 팀원</em></div></div></article>
 </div></section>
 <section id="competitions"><h2>Competitions <sup>07</sup></h2>
 <div class="event"><span>2024</span><div><h3>AIRBUS 101</h3><small>팀장</small></div><strong>예선 통과 · 본선 참가 포기</strong></div>

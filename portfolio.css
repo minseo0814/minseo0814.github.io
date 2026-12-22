@@ -175,3 +175,9 @@ header .lead br{display:inline}
 .flow text{fill:#19212d;stroke:none;font-size:13.5px;text-anchor:middle;letter-spacing:-.03em}
 .flow .l{fill:var(--blue);font-size:12px}
 @media(max-width:820px){.beat{grid-template-columns:100%;gap:18px;padding:24px 0}}
+.duo{display:grid;grid-template-columns:1fr 1fr;gap:2%}
+.duo>*{display:block;width:100%;aspect-ratio:3/5;object-fit:cover}
+.flow .mine{fill:#e9effc;stroke:var(--blue)}
+.flow .ck{stroke:var(--blue);stroke-dasharray:4 3}
+.flow marker .b{fill:var(--blue)}
+.flow .s{font-size:11px;fill:var(--soft)}
