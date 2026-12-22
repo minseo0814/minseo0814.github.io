@@ -5,81 +5,73 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="description" content="김민서의 엔지니어링 포트폴리오. 자율주행 경로계획, 임베디드 AI, 컴퓨터비전, 항공전자 프로젝트와 실험 기록.">
 <title>김민서 · Minseo Kim — Engineering Portfolio</title>
-<link rel="stylesheet" href="portfolio.css">
+<link rel="stylesheet" href="portfolio.css?v=2">
 </head>
 <body id="home">
-<nav><div class="wrap"><a class="brand" href="#home">Minseo Kim<span>.</span></a>
-<div class="links"><a href="#projects">프로젝트</a><a href="#experience">경험</a><a href="#education">학력</a><a href="#global">해외 경험</a><a href="#achievements">수상·자격</a><a href="#contact">연락처</a></div></div></nav>
+<nav><div class="wrap"><a class="brand" href="#home" aria-label="김민서 홈">M<i>K</i></a>
+<div class="links"><a href="#projects">프로젝트</a><a href="#experience">경험</a><a href="#education">학력</a><a href="#achievements">수상</a><a href="#contact">연락처</a></div></div></nav>
 <main class="wrap">
 <header id="about">
-<div><small>ENGINEERING PORTFOLIO</small>
-<h1>김민서 <span>Minseo Kim</span></h1>
-<strong>자율주행 · 임베디드 AI · 컴퓨터비전</strong>
-<p>한국항공대학교에서 전자및항공전자공학을 전공하고 있습니다. 자율주행 차량의 경로를 계획하고, 작은 컴퓨터에서도 사람을 인식하는 시스템을 만듭니다. 알고리즘을 선택할 때는 정확도와 함께 처리 시간과 자원 사용량을 측정합니다.</p>
-<a class="button" href="#projects">프로젝트 보기 ↓</a> <a class="button light" href="https://github.com/minseo0814">GitHub ↗</a></div>
-<aside>
-<small>KAUVOY　 /　 MORAI K-CITY</small>
-<h2>경로를 더 정확하게 따라가려면<br>계산 시간이 얼마나 더 필요할까?</h2>
-<div class="legend">● Frenet　<span>● MPPI</span></div>
-<div class="plot">평균 계산 시간
-<div><i style="width:4.23%"></i><b>8.74 ms</b></div>
-<div><i></i><b>206.76 ms</b></div></div>
-<div class="plot">횡방향 오차 · RMS
-<div><i></i><b>0.174 m</b></div>
-<div><i style="width:52.87%"></i><b>0.092 m</b></div></div>
-<a href="#kauvoy">시뮬레이션 비교 결과 읽기 →</a>
-</aside></header>
-<section id="projects"><small>01　/　PROJECTS</small><h2>프로젝트</h2>
+<div class="intro"><small>김민서　 /　 Engineering Portfolio</small>
+<h1>Minseo <i>Kim</i></h1>
+<p>한국항공대학교에서 전자및항공전자공학을 전공합니다. <br>자율주행 경로를 설계하고, 제한된 연산 자원으로 <br>실시간 영상을 처리하는 시스템을 만듭니다.</p>
+<a href="https://github.com/minseo0814">GitHub ↗</a><a href="mailto:guykms814@naver.com">Email ↗</a></div>
+<svg id="orbit" viewBox="-240 -200 480 400" aria-hidden="true"></svg>
+</header>
+<section id="projects"><h2>Projects <sup>07</sup></h2>
 <div class="filters" hidden><button aria-pressed="true" data-filter="all">전체</button><button data-filter="mobility">자율주행·항공</button><button data-filter="vision">AI·영상처리</button><button data-filter="external">교외 대회</button></div>
 <div class="grid" id="highlights">
-<article id="kauvoy" data-kind="mobility external"><small>자작자동차 동아리　 /　 2025.12 –</small>
-<h3>KAUVOY 자율주행 시스템</h3>
+<article id="kauvoy" data-kind="mobility external"><details class="work"><summary><span>01</span><b>KAUVOY</b><em>자율주행 경로계획</em></summary>
+<div class="body"><small>자작자동차 동아리　 /　 2025.12 –</small>
 <p>2026 대학생 AI·SW 모빌리티 경진대회를 준비하며 AI·Mission팀을 이끌었습니다. MGeo 도로망에서 Dijkstra로 전역 경로를 만들고, LiDAR 관심 영역을 추려 MPPI로 장애물 회피 경로를 생성했습니다.</p>
 <p>제어팀의 LTV-MPC와 경로를 연동하고 GPS 음영 구간 주행도 구현했습니다.</p>
-<blockquote>시뮬레이션에서 MPPI의 횡방향 RMS 오차가 Frenet보다 작았지만 평균 계산 시간은 더 길었습니다. 제어기에 새 경로를 전달할 수 있는 주기가 중요한 선택 조건이었습니다.</blockquote>
-<footer>ROS · MORAI · LiDAR · MPPI · LTV-MPC</footer></article>
-<article data-kind="vision"><small>캡스톤디자인　 /　 시스템 설계·통합</small>
-<h3>스마트 인터랙티브 미러</h3>
+<table><thead><tr><th>경로계획</th><th>평균 계산 시간</th><th>횡방향 RMS 오차</th></tr></thead><tbody><tr><td>Frenet</td><td>8.74 ms</td><td>0.174 m</td></tr><tr><td>MPPI</td><td>206.76 ms</td><td>0.092 m</td></tr></tbody></table><blockquote>시뮬레이션에서 MPPI의 횡방향 RMS 오차가 Frenet보다 작았지만 평균 계산 시간은 더 길었습니다. 제어기에 새 경로를 전달할 수 있는 주기가 중요한 선택 조건이었습니다.</blockquote>
+<footer>ROS · MORAI · LiDAR · MPPI · LTV-MPC</footer></div></details></article>
+<article data-kind="vision"><details class="work"><summary><span>02</span><b>Smart Interactive Mirror</b><em>스마트 미러 시스템 통합</em></summary>
+<div class="body"><small>캡스톤디자인　 /　 시스템 설계·통합</small>
 <p>얼굴·시선·운동 인식 기능을 Raspberry Pi 4B에 통합했습니다. 멀티스레딩으로 기능별 처리를 분리한 뒤에도 화면이 늦게 반응해, 사용자 접근에 따라 해상도와 처리 빈도를 바꾸는 4단계 파이프라인을 설계했습니다.</p>
 <blockquote>관찰 시간의 86.8%가 대기 상태였던 환경에서 평균 CPU 사용률은 12.4%였습니다. 모든 기능을 계속 실행할 때보다 50.5% 낮았습니다.</blockquote>
 <details><summary>인식 실험과 처리 단계</summary>대기 상태에서는 32×32 해상도로 2초에 한 번 움직임을 확인합니다. 사람이 접근하면 감지와 얼굴 인식을 거쳐 640×480, 30 fps로 전환합니다. 팀의 얼굴 인식 실험에서는 12명이 416회 시도해 참양성률 92.1%를 기록했습니다.</details>
-<footer><a href="https://github.com/minseo0814/SIM-PROJECT">구현 코드 ↗</a>　<a href="https://github.com/minseo0814/SIM-PROJECT/blob/main/docs/RESULTS.md">검증 결과 ↗</a></footer></article>
-<article data-kind="vision"><small>컴퓨터비전　 /　 2026.04.06 – 05.22</small>
-<h3>Grounding DINO 프롬프트 민감도</h3>
+<footer><a href="https://github.com/minseo0814/SIM-PROJECT">구현 코드 ↗</a>　<a href="https://github.com/minseo0814/SIM-PROJECT/blob/main/docs/RESULTS.md">검증 결과 ↗</a></footer></div></details></article>
+<article data-kind="vision"><details class="work"><summary><span>03</span><b>Grounding DINO</b><em>프롬프트 민감도 분석</em></summary>
+<div class="body"><small>컴퓨터비전　 /　 2026.04.06 – 05.22</small>
 <figure><a href="images/work/bus-scenes.jpg"><img src="images/work/bus-scenes.jpg" alt="bus. person. 입력에 대한 런던과 서울의 탐지 결과"></a><figcaption>같은 문구로 런던에서 12개, 서울에서 1개가 검출된 사례</figcaption></figure>
 <p>서울에서 촬영한 사진 9장과 COCO 예시를 사용했습니다. 같은 주차장 사진에서 car는 6개, vehicle은 0개가 나온 이유를 살펴보려고 최종 출력 쿼리 900개의 점수를 비교했습니다.</p>
 <blockquote>vehicle의 최고점은 약 0.18이었습니다. 이 경우 탐지 기준을 0.35에서 0.30으로 낮춰도 통과하는 후보가 없습니다.</blockquote>
 <details><summary>실패 사례와 발표 기록</summary>사진에 없는 빨간 차와 파란 차를 각각 요청해도 박스가 4개씩 남았습니다. 색상 조건까지 충족했는지 확인하려면 실제 차량의 색과 위치를 대조해야 합니다. 2026년 6월 1일 발표했습니다.</details>
-<footer><a href="https://github.com/minseo0814/GroundingDINO-PromptSensitivity">실험 사진·노트북 ↗</a></footer></article>
-<article data-kind="vision"><small>멀티미디어공학 · 개인　 /　 2025.10.15 – 11.16</small>
-<h3>컬러 영상 복원과 밝기 정보 결합</h3>
+<footer><a href="https://github.com/minseo0814/GroundingDINO-PromptSensitivity">실험 사진·노트북 ↗</a></footer></div></details></article>
+<article data-kind="vision"><details class="work"><summary><span>04</span><b>Computational Imaging</b><em>컬러 영상 복원</em></summary>
+<div class="body"><small>멀티미디어공학 · 개인　 /　 2025.10.15 – 11.16</small>
 <figure><div class="pair"><img src="images/work/bayer.png" alt="잡음이 있는 Bayer 단독 복원"><img src="images/work/fusion.png" alt="밝기 영상을 결합한 결과"></div><figcaption>과제 당시 비교　 Bayer 단독 21.73 dB · 밝기 결합 27.50 dB</figcaption></figure>
 <p>GRBG 센서 샘플링을 구현하고 보간과 잡음 제거 순서를 비교했습니다. 기존 실험에서는 처리 순서와 입력 정보가 모두 달라, 이후에는 같은 컬러 복원 결과에 밝기 정보만 추가해 다시 비교했습니다.</p>
 <blockquote>보고서 예시 이미지 한 장에 잡음을 바꿔 5회 측정했습니다. 평균 PSNR은 30.71에서 34.79 dB로 높아졌습니다.</blockquote>
 <details><summary>코드 검증과 복원 한계</summary>OpenCV로 8×8 DCT를 수행하고 손실된 계수를 추정했습니다. RGB 채널 순서와 스플라인 추정값이 복사본에만 저장되는 오류를 수정했습니다. 예시 이미지에서 스플라인은 19.70 dB로 0 채우기 21.58 dB보다 낮았습니다.</details>
-<footer><a href="https://github.com/minseo0814/multimedia-image-processing">구현·테스트 ↗</a>　<a href="https://github.com/minseo0814/multimedia-image-processing/blob/main/docs/fusion-results.csv">측정 데이터 ↗</a></footer></article>
-<article data-kind="mobility"><small>항공 데이터　 /　 팀 프로젝트</small><h3>ADS-B 실시간 항공기 추적</h3>
-<p>팀에서 RTL-SDR로 1090 MHz 항공 신호를 수신하고 Mode S DF17 메시지와 CPR 좌표를 해독해 항공기 위치를 복원했습니다. 데이터를 SQLite에 저장하고 FastAPI와 WebSocket으로 전달해 Leaflet 지도에 표시했습니다.</p><footer>RTL-SDR · SQLite · FastAPI · WebSocket</footer></article>
-<article data-kind="mobility external"><small>Airbus 101　 /　 2026</small><h3>G-Lock 기내 수납함 안전장치</h3><p>비행 중 수납함이 의도치 않게 열릴 위험을 줄이기 위해 팀에서 가속도 조건에 따라 작동하는 이중 잠금장치를 제안했습니다.</p><footer>Airbus 101 공모전 본선 5위</footer></article>
-<article data-kind="mobility external"><small>대외 활동　 /　 2026</small><h3>AI × DRONE 마케팅 챌린지</h3><p>AI를 활용한 드론의 경로 계획과 장애물 대응을 주제로 참여했습니다.</p><footer>AI × DRONE 마케팅 챌린지 우수상</footer></article>
+<footer><a href="https://github.com/minseo0814/multimedia-image-processing">구현·테스트 ↗</a>　<a href="https://github.com/minseo0814/multimedia-image-processing/blob/main/docs/fusion-results.csv">측정 데이터 ↗</a></footer></div></details></article>
+<article data-kind="mobility"><details class="work"><summary><span>05</span><b>ADS-B</b><em>실시간 항공기 추적</em></summary>
+<div class="body"><small>항공 데이터　 /　 팀 프로젝트</small>
+<p>팀에서 RTL-SDR로 1090 MHz 항공 신호를 수신하고 Mode S DF17 메시지와 CPR 좌표를 해독해 항공기 위치를 복원했습니다. 데이터를 SQLite에 저장하고 FastAPI와 WebSocket으로 전달해 Leaflet 지도에 표시했습니다.</p><footer>RTL-SDR · SQLite · FastAPI · WebSocket</footer></div></details></article>
+<article data-kind="mobility external"><details class="work"><summary><span>06</span><b>G-Lock</b><em>기내 수납함 안전장치</em></summary>
+<div class="body"><small>Airbus 101　 /　 2026</small><p>비행 중 수납함이 의도치 않게 열릴 위험을 줄이기 위해 팀에서 가속도 조건에 따라 작동하는 이중 잠금장치를 제안했습니다.</p><footer>Airbus 101 공모전 본선 5위</footer></div></details></article>
+<article data-kind="mobility external"><details class="work"><summary><span>07</span><b>AI × DRONE</b><em>드론 경로와 장애물 대응</em></summary>
+<div class="body"><small>대외 활동　 /　 2026</small><p>AI를 활용한 드론의 경로 계획과 장애물 대응을 주제로 참여했습니다.</p><footer>AI × DRONE 마케팅 챌린지 우수상</footer></div></details></article>
 </div></section>
-<section id="experience"><small>02　/　EXPERIENCE</small><h2>현장실습과 연구 활동</h2>
+<section id="experience"><h2>Experience</h2>
 <div class="row"><time>2026.09.01 – 12.21</time><div><h3>ROBOTIS · AI RX팀</h3><p>장기현장실습으로 산업 자동화 설비의 PLC 상태 수집과 MC Protocol 3E 통신을 테스트했습니다. 상태값이 안정적으로 갱신되는지 검토하고 작업자용 HMI 관련 업무를 수행했습니다.</p></div></div>
 <div class="row"><time>2026.05 – 08</time><div><h3>AIMS Lab · 학부연구생</h3><p>nuScenes 주행 장면에서 Grounding DINO와 OWLv2를 비교했습니다. 운전자의 자연어 지시와 예상 주행 경로에 따라 어떤 객체가 중요한지 평가하는 연구에 참여했습니다.</p></div></div>
 <div class="row"><time>2025.12 –</time><div><h3>KAUVOY · AI·Mission팀 팀장</h3><p>한국항공대학교 자작자동차 동아리에서 경로계획과 장애물 회피 개발을 맡고 제어팀과 주행 시스템을 연동했습니다.</p><a href="#kauvoy">프로젝트 보기 ↑</a></div></div></section>
-<section id="education"><small>03　/　EDUCATION</small><h2>학력</h2>
+<section id="education"><h2>Education</h2>
 <div class="row"><time>2022.03 – 2027.02 예정</time><div><h3>한국항공대학교</h3><p>항공전자정보공학부 전자및항공전자공학전공 · 졸업 예정</p><strong>학점 3.98 / 4.50</strong></div></div>
 <div class="row"><time>2020.03 – 2021.11</time><div><h3>가톨릭관동대학교</h3><p>항공운항학과 재학 이력</p></div></div></section>
-<section id="global"><small>04　/　INTERNATIONAL EXPERIENCE</small><h2>해외 경험</h2>
+<section id="global"><h2>Overseas</h2>
 <div class="row" id="usa-2017"><time>2017.07.24 – 07.31</time><div><h3>미국 방문</h3><!-- Add verified event details, press coverage and photos here. --></div></div></section>
-<section id="achievements"><small>05　/　RECOGNITION</small><h2>수상과 자격</h2>
+<section id="achievements"><h2>Recognition</h2>
 <div class="grid"><article><h3>수상 · 대회</h3><ul><li>스마트 미러 캡스톤디자인 우수상</li><li>2026 항공드론 캡스톤디자인 발표회 우수상</li><li>2026 AI × DRONE 마케팅 챌린지 우수상</li><li>2026 Airbus 101 본선 5위</li><li>Boeing Day 2025 본선 진출</li><li>사모아 교육문화부 장관상</li><li>국회의원 표창장</li></ul></article>
 <article><h3>자격 · 어학</h3><ul><li>데이터분석 준전문가 ADsP · 2026</li><li>OPIc IH · 2026</li><li>Six Sigma Green Belt</li><li>항공무선통신사</li><li>자동차운전면허 2종 보통</li></ul></article></div></section>
-<section id="skills"><small>06　/　SKILLS</small><h2>기술</h2>
+<section id="skills"><h2>Skills</h2>
 <div class="row"><b>개발 · 데이터</b><div>Python · C++ · SQL · SQLite · FastAPI · WebSocket · Git</div></div>
 <div class="row"><b>AI · 컴퓨터비전</b><div>PyTorch · OpenCV · NumPy · SciPy · InsightFace · MediaPipe</div></div>
 <div class="row"><b>로보틱스 · 임베디드</b><div>ROS · ROS 2 · Ubuntu · MORAI · Raspberry Pi · MC Protocol · Verilog</div></div></section>
-<section id="contact"><small>07　/　CONTACT</small><h2>연락처</h2>
+<section id="contact"><h2>Contact</h2>
 <a href="mailto:guykms814@naver.com">guykms814@naver.com</a>　<a href="https://github.com/minseo0814">GitHub ↗</a>　<a href="#home">맨 위로 ↑</a></section></main>
 <script>
 const filters = document.querySelector('.filters')
@@ -89,6 +81,22 @@ function showProjects(category) {
   for (const card of document.querySelectorAll('[data-kind]')) card.hidden = category !== 'all' && !card.dataset.kind.split(' ').includes(category)
 }
 for (const button of filters.children) button.onclick = () => showProjects(button.dataset.filter)
-for (const anchor of document.querySelectorAll('[href="#kauvoy"]')) anchor.onclick = () => showProjects('all')
+for (const anchor of document.querySelectorAll('[href="#kauvoy"]')) anchor.onclick = () => openProject()
+function openProject(){
+  showProjects('all')
+  document.querySelector('#kauvoy details').open = true
+}
+if(location.hash==='#kauvoy') openProject()
+
+// A family of projected ellipses, rotated around an inclined axis.
+const orbit = document.querySelector('#orbit')
+for(let j=0;j<64;j++){
+  const t=j*Math.PI/64
+  const ring=document.createElementNS('http://www.w3.org/2000/svg','ellipse')
+  ring.setAttribute('rx', 198)
+  ring.setAttribute('ry', 78)
+  ring.setAttribute('transform', 'rotate(-32) scale(1 .78) rotate('+ (t*180/Math.PI) +') translate(14 0)')
+  orbit.append(ring)
+}
 </script>
 </body></html>
