@@ -6,26 +6,21 @@
 <meta name="description" content="김민서의 엔지니어링 포트폴리오. 자율주행 경로계획, 임베디드 AI, 컴퓨터비전, 항공전자 프로젝트와 실험 기록.">
 <title>김민서 · Minseo Kim — Engineering Portfolio</title>
 <link rel="preload" as="font" type="font/woff2" crossorigin href="fonts/pretendard/PretendardVariable.woff2">
-<link rel="stylesheet" href="portfolio.css?v=5">
+<link rel="stylesheet" href="portfolio.css?v=6">
 </head>
 <body id="home">
-<nav><div class="wrap"><a class="brand" href="#home" aria-label="김민서 홈">M<i>K</i></a>
+<nav><div class="wrap"><a class="brand" href="#home" aria-label="김민서 홈">MK</a>
 <div class="links"><a href="#profile">소개</a><a href="#projects">프로젝트</a><a href="#competitions">대회</a><a href="#experience">경험</a><a href="#education">학력</a><a href="#achievements">수상</a><a href="#contact">연락처</a></div></div></nav>
 <main class="wrap">
 <header id="about">
 <div class="intro"><small>김민서　 /　 Engineering Portfolio</small>
-<h1>Minseo <i>Kim</i></h1>
+<h1>Minseo Kim</h1>
 <p>한국항공대학교에서 전자및항공전자공학을 전공합니다. <br>자율주행 경로를 설계하고, 제한된 연산 자원으로 <br>실시간 영상을 처리하는 시스템을 만듭니다.</p>
 <a href="https://github.com/minseo0814">GitHub ↗</a><a href="mailto:guykms814@naver.com">Email ↗</a></div>
 <div class="study">
-<div class="modes" role="group" aria-label="도면 선택">
-<button aria-pressed="true">Wing</button><button aria-pressed="false">Airfoil</button><button aria-pressed="false">Orbit</button>
-<span id="model">NACA 2412</span></div>
 <div class="sheet">
-<svg id="draft" viewBox="0 0 600 390" role="img" aria-label="받음각에 따라 변하는 날개 투상도"></svg>
-<svg hidden id="orbit" viewBox="-240 -200 480 400" aria-hidden="true"></svg>
+<svg id="draft" viewBox="0 0 600 390" role="img" aria-label="NACA 2412 날개 투상도"></svg>
 </div>
-<div class="adjust"><label for="angle">받음각</label><input type="range" id="angle" min="-6" max="14" value="5" step="0.5"><output for="angle">+5.0°</output><button title="초기화" aria-label="각도 초기화">↺</button></div>
 </div>
 </header>
 <section id="profile">
@@ -120,16 +115,6 @@ function openProject(){
 }
 if(location.hash==='#kauvoy') openProject()
 
-// A family of projected ellipses, rotated around an inclined axis.
-const orbit = document.querySelector('#orbit')
-for(let j=0;j<64;j++){
-  const t=j*Math.PI/64
-  const ring=document.createElementNS('http://www.w3.org/2000/svg','ellipse')
-  ring.setAttribute('rx', 198)
-  ring.setAttribute('ry', 78)
-  ring.setAttribute('transform', 'rotate(-32) scale(1 .78) rotate('+ (t*180/Math.PI) +') translate(14 0)')
-  orbit.append(ring)
-}
 </script>
-<script src="wing.js"></script>
+<script src="wing.js?v=6"></script>
 </body></html>
