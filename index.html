@@ -6,7 +6,7 @@
 <meta name="description" content="김민서의 엔지니어링 포트폴리오. 자율주행 경로계획, 임베디드 AI, 컴퓨터비전, 항공전자 프로젝트와 실험 기록.">
 <title>김민서 · Minseo Kim — Engineering Portfolio</title>
 <link rel="preload" as="font" type="font/woff2" crossorigin href="fonts/pretendard/PretendardVariable.woff2">
-<link rel="stylesheet" href="portfolio.css?v=9">
+<link rel="stylesheet" href="portfolio.css?v=10">
 </head>
 <body id="home">
 <nav><div class="wrap"><a class="brand" href="#home" aria-label="김민서 홈">MK</a>
@@ -47,12 +47,19 @@
 <section id="projects"><h2>Projects <sup>07</sup></h2>
 <div class="filters" hidden><button data-filter="all">전체</button><button data-filter="solo">개인</button><button data-filter="team">팀 프로젝트</button><button data-filter="lead">팀장</button></div>
 <div class="grid" id="highlights">
-<article data-kind="solo"><details class="work"><summary><span>01</span><b>컴퓨터 프로그래밍<small>콘솔 갤러그 · 2023.11.13 – 12.17</small></b><em>1인 프로젝트</em></summary><div class="body">
-<figure><a href="galaga/"><img src="images/work/galaga.png" alt="갤러그 개선판을 브라우저에서 실행한 화면"></a><figcaption>2026년 개선판. 누르면 바로 해볼 수 있습니다.</figcaption></figure>
-<p>2023년 컴퓨터 프로그래밍 수업에서 개인 프로젝트로 구현한 갤러그입니다. C언어와 Windows 콘솔만으로 우주선 조종, 총알 연속 발사, 적의 이동과 공격, 충돌과 승패 판정까지 만들었습니다.</p>
-<blockquote>우주선, 총알, 적의 좌표와 상태를 구조체 배열로 관리하고, 하나의 반복문에서 입력, 이동, 충돌 검사, 화면 출력을 차례로 처리했습니다. 키를 누르지 않아도 총알과 적이 각자 움직이며, 시작부터 종료까지 이어지는 게임을 완성했습니다.</blockquote>
-<details><summary>2026년 개선판</summary>당시 보고서에 다음 과제로 적은 GUI 확장과 리팩터링을 이어서 진행했습니다. 게임 규칙을 화면과 입력에서 분리해 같은 C 코드가 콘솔과 브라우저에서 실행됩니다. 개선판과 최종 코드 복원본은 AI와 함께 작성했고, 2023년 13주차 코드는 저장소에 그대로 보존했습니다.</details>
-<footer><a href="galaga/">게임 해보기 ↗</a>　<a href="https://github.com/minseo0814/console-galaga">구현·테스트 ↗</a>　<a href="https://github.com/minseo0814/console-galaga/blob/main/docs/flowcharts.md">플로우차트 ↗</a></footer></div></details></article>
+<article data-kind="solo"><details class="work"><summary><span>01</span><b>컴퓨터 프로그래밍<small>콘솔 갤러그 · 2023.11.13 – 12.17</small></b><em>1인 프로젝트</em></summary><div class="body story">
+<div class="beat"><figure><img src="images/work/galaga-2023.png" alt="2023년 콘솔 실행 화면. O가 우주선, V가 적, 세로 막대가 총알"><figcaption>2023년 실행 화면. O 우주선, V 적, | 총알</figcaption></figure>
+<div><h4>의도</h4><p>2023년 컴퓨터 프로그래밍 수업에서 개인 프로젝트로 구현한 갤러그입니다. 게임 엔진 없이 C언어와 Windows 콘솔만으로, 직접 조종하고 쏘고 맞히는 게임 하나를 끝까지 완성하는 것이 목표였습니다.</p>
+<p>총알 한 발을 움직이는 것에서 시작해 우주선 조종, 연속 발사, 적의 이동 순서로 기능을 붙였습니다.</p></div></div>
+<div class="beat"><figure><svg class="flow" viewBox="0 0 460 600" role="img" aria-label="2023년 갤러그의 플로우차트. 키 입력, 총알 이동, 충돌 검사, 적 이동, 바닥 도달 검사, 100ms 대기를 반복한다."><defs><marker id="fa" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L8 4L0 8z"/></marker></defs><rect x="185" y="6" width="90" height="34" rx="17"/><text x="230" y="28">시작</text><path d="M230 40V60" marker-end="url(#fa)"/><rect x="110" y="60" width="240" height="38"/><text x="230" y="84">우주선·총알·적 초기화</text><path d="M230 98V130" marker-end="url(#fa)"/><path class="q" d="M230 130l95 31l-95 31l-95 -31z"/><text x="230" y="166">눌린 키</text><rect x="20" y="215" width="110" height="38"/><text x="75" y="239">한 칸 이동</text><rect x="165" y="215" width="130" height="38"/><text x="230" y="239">빈 칸에 총알 생성</text><rect x="345" y="217" width="80" height="34" rx="17"/><text x="385" y="239">종료</text><path d="M135 161H75V215" marker-end="url(#fa)"/><path d="M230 192V215" marker-end="url(#fa)"/><path d="M325 161H385V217" marker-end="url(#fa)"/><text class="l" x="100" y="152">WASD</text><text class="l" x="258" y="207">Space</text><path d="M291 172H318V266" marker-end="url(#fa)"/><text class="l" x="336" y="206">없음</text><text class="l" x="350" y="152">Q</text><path d="M75 253V285H110" marker-end="url(#fa)"/><path d="M230 253V266" marker-end="url(#fa)"/><rect x="110" y="266" width="240" height="38"/><text x="230" y="290">총알마다 한 칸 위로</text><path d="M230 304V322" marker-end="url(#fa)"/><path class="q" d="M230 322l125 33l-125 33l-125 -33z"/><text x="230" y="360">총알과 적의 좌표가 같은가</text><rect x="368" y="336" width="84" height="38"/><text x="410" y="360">둘 다 제거</text><path d="M355 355H368" marker-end="url(#fa)"/><text class="l" x="361" y="346">예</text><path d="M230 388V412" marker-end="url(#fa)"/><text class="l" x="256" y="404">아니요</text><path d="M410 374V431H350" marker-end="url(#fa)"/><rect x="110" y="412" width="240" height="38"/><text x="230" y="436">적마다 가로 이동, 벽이면 아래로</text><path d="M230 450V468" marker-end="url(#fa)"/><path class="q" d="M230 468l110 31l-110 31l-110 -31z"/><text x="230" y="504">적이 바닥에 닿았는가</text><rect x="368" y="482" width="84" height="34" rx="17"/><text x="410" y="504">게임 종료</text><path d="M340 499H368" marker-end="url(#fa)"/><text class="l" x="354" y="490">예</text><path d="M230 530V554" marker-end="url(#fa)"/><text class="l" x="256" y="546">아니요</text><rect x="110" y="554" width="240" height="38"/><text x="230" y="578">100ms 대기 후 화면 지우기</text><path d="M110 573H8V114H227" marker-end="url(#fa)"/></svg><figcaption>13주차 코드의 흐름. 반복 한 번이 한 프레임입니다.</figcaption></figure>
+<div><h4>설계와 해결</h4><ol>
+<li><b>입력을 기다리면 게임이 멈춘다</b>키가 눌렸는지만 확인하고 바로 다음 단계로 넘어가게 했습니다. 아무 키도 누르지 않아도 총알과 적은 계속 움직입니다.</li>
+<li><b>새로 쏘면 날아가던 총알이 사라진다</b>총알 10발의 좌표와 상태를 구조체 배열에 두고, 비어 있는 칸 하나만 찾아 발사한 뒤 탐색을 끝냈습니다. 먼저 쏜 총알은 그대로 날아갑니다.</li>
+<li><b>적마다 움직이는 방향이 다르다</b>적의 구조체에 방향을 함께 저장했습니다. 벽에 닿은 적만 한 줄 내려오고 방향을 바꿉니다.</li>
+</ol><p>최종 과제에서는 적의 공격과 게임 클리어 판정을 더하고, 기능을 함수로 나눴습니다.</p></div></div>
+<div class="beat"><figure><a href="galaga/"><img src="images/work/galaga.png" alt="갤러그 개선판을 브라우저에서 실행한 화면"></a><figcaption>2026년 개선판. 누르면 바로 해볼 수 있습니다.</figcaption></figure>
+<div><h4>이후</h4><p>당시 보고서에 다음 과제로 적은 GUI 확장과 리팩터링을 2026년에 이어서 진행했습니다. 게임 규칙을 화면과 입력에서 분리해 같은 C 코드가 콘솔과 브라우저에서 실행됩니다.</p>
+<footer><a href="galaga/">게임 해보기 ↗</a>　<a href="https://github.com/minseo0814/console-galaga">전체 코드 ↗</a></footer></div></div></div></details></article>
 <article data-kind="solo"><details class="work"><summary><span>02</span><b>멀티미디어공학<small>컬러 영상 복원 · 2025.10.15 – 11.16</small></b><em>1인 프로젝트</em></summary><div class="body">
 <figure><div class="pair"><img src="images/work/bayer.png" alt="잡음이 있는 Bayer 단독 복원"><img src="images/work/fusion.png" alt="밝기 영상을 결합한 결과"></div><figcaption>과제 당시 비교　 Bayer 단독 21.73 dB · 밝기 결합 27.50 dB</figcaption></figure>
 <p>GRBG 센서 샘플링을 구현하고 보간과 잡음 제거 순서를 비교했습니다. 기존 실험에서는 처리 순서와 입력 정보가 모두 달라, 이후에는 같은 컬러 복원 결과에 밝기 정보만 추가해 다시 비교했습니다.</p>

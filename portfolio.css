@@ -157,3 +157,21 @@ header .lead br{display:inline}
 .bio p{margin:0 0 14px}
 .bio p.lead{margin:18px 0 14px;font-size:19px;font-weight:550;line-height:1.6;color:var(--ink)}
 .bio dl{margin-top:26px}
+
+/* Project story: picture beside text */
+.body.story{max-width:none;margin-right:0}
+.beat{display:grid;grid-template-columns:minmax(0,1.08fr) minmax(0,1fr);gap:5%;align-items:center;padding:30px 0}
+.beat+.beat{border-top:1px solid var(--line)}
+.beat figure{margin:0}
+.beat h4{margin:0 0 12px;font-size:20px;font-weight:600;letter-spacing:-.045em}
+.beat p{margin:0 0 12px}
+.beat ol{list-style:none;margin:0 0 18px;padding:0;counter-reset:s}
+.beat li{border:0;padding:0 0 16px 34px;position:relative;counter-increment:s;color:#45484d}
+.beat li:before{content:counter(s);position:absolute;left:0;top:1px;font:15px/1.7 var(--mono);color:var(--blue)}
+.beat li b{display:block;font-size:16px;font-weight:600;letter-spacing:-.03em;color:var(--ink)}
+.flow{display:block;width:100%;max-width:500px;fill:none;stroke:#19212d;stroke-width:1.2}
+.flow rect,.flow .q{fill:#fff}.flow .q{stroke:var(--blue)}
+.flow marker path{fill:#19212d;stroke:none}
+.flow text{fill:#19212d;stroke:none;font-size:13.5px;text-anchor:middle;letter-spacing:-.03em}
+.flow .l{fill:var(--blue);font-size:12px}
+@media(max-width:820px){.beat{grid-template-columns:100%;gap:18px;padding:24px 0}}
