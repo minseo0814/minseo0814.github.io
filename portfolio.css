@@ -146,3 +146,9 @@ h1{word-spacing:.055em}
 header .lead{font-size:21px;font-weight:550;line-height:1.55;color:var(--ink);margin-bottom:14px}
 header .lead br{display:inline}
 @media(max-width:740px){.study{width:100%;margin-top:30px}}
+
+/* Profile timeline */
+.path span{display:block}
+.path span+span{margin-top:6px}
+.path time{display:inline-block;width:204px;font-variant-numeric:tabular-nums}
+@media(max-width:660px){.path time{display:block;width:auto;line-height:1.5}.path span+span{margin-top:12px}}
