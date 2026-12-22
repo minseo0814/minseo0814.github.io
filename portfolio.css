@@ -228,8 +228,12 @@ header .lead br{display:inline}
 /* Competition detail */
 .event-more>summary{list-style:none}.event-more>summary::-webkit-details-marker{display:none}
 .event-more>summary:hover{color:inherit}.event-more>summary:hover h3{color:var(--blue)}
-.more{display:inline-block;margin-top:12px;font-style:normal;font-size:14px;color:var(--blue)}.more:after{content:'설계와 스케치 보기 +'}
+.more{display:inline-block;margin-top:12px;font-style:normal;font-size:14px;color:var(--blue)}.more:after{content:attr(data-t) ' +'}
 [open]>summary .more:after{content:'접기 −'}
 .event-more .body{margin:0 0 30px calc(12% + 18px)}.event-more .toc+.beat,.event-more .story>.beat:first-of-type{border-top:0;padding-top:14px}
 .flow .arm{stroke:#19212d;stroke-width:4}.flow .dead{stroke:#b4bac4}.flow .rot{fill:#e9effc;stroke:var(--blue);stroke-width:1.8}.flow .rot0{fill:#f7f8fa;stroke:#b4bac4;stroke-width:1.8}.flow .xx{stroke:#d3392f;stroke-width:3}
 @media(max-width:740px){.event-more .body{margin-left:0}}
+
+/* NARU */
+.flow .a1{fill:#f7f9fe;stroke:none}.flow .a2{fill:#e9effc;stroke:none}.flow .a3{fill:#d3dff8;stroke:none}
+.flow .plane{fill:#fff;stroke:#19212d;stroke-width:1.6;stroke-linejoin:round}.flow .face{fill:#fff}
