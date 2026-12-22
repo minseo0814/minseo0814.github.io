@@ -47,11 +47,11 @@
 <section id="projects"><h2>Projects <sup>07</sup></h2>
 <div class="filters" hidden><button data-filter="all">전체</button><button data-filter="solo">개인</button><button data-filter="team">팀 프로젝트</button><button data-filter="lead">팀장</button></div>
 <div class="grid" id="highlights">
-<article data-kind="solo"><details class="work"><summary><span>01</span><b>컴퓨터 프로그래밍<small>콘솔 갤러그 · 2023.11.13 – 12.17 · 2026.12 개선</small></b><em>1인 프로젝트</em></summary><div class="body">
+<article data-kind="solo"><details class="work"><summary><span>01</span><b>컴퓨터 프로그래밍<small>콘솔 갤러그 · 2023.11.13 – 12.17</small></b><em>1인 프로젝트</em></summary><div class="body">
 <figure><a href="galaga/"><img src="images/work/galaga.png" alt="갤러그 개선판을 브라우저에서 실행한 화면"></a><figcaption>2026년 개선판. 누르면 바로 해볼 수 있습니다.</figcaption></figure>
-<p>1학년 때 C로 만든 콘솔 슈팅 게임입니다. 3년 뒤 코드를 다시 읽고 총알이 적을 통과하는 경우, 이동 중 발사가 막히는 입력, 매 프레임 깜빡이는 화면을 찾아 고쳤습니다.</p>
-<blockquote>적과 총알이 같은 순간 자리를 맞바꾸면 좌표가 겹치지 않아 충돌을 놓쳤습니다. 현재 좌표 대신 이동한 구간을 비교하도록 바꾸고 이 상황을 테스트로 남겼습니다.</blockquote>
-<details><summary>구조와 작성 범위</summary>게임 규칙을 화면과 입력에서 분리해 콘솔, 브라우저, 테스트가 같은 C 코드를 사용합니다. 2023년 13주차 코드는 그대로 보존했습니다. 남아 있지 않은 최종 코드의 복원본과 개선판은 2026년에 AI와 함께 작성했습니다.</details>
+<p>2023년 컴퓨터 프로그래밍 수업에서 개인 프로젝트로 구현한 갤러그입니다. C언어와 Windows 콘솔만으로 우주선 조종, 총알 연속 발사, 적의 이동과 공격, 충돌과 승패 판정까지 만들었습니다.</p>
+<blockquote>우주선, 총알, 적의 좌표와 상태를 구조체 배열로 관리하고, 하나의 반복문에서 입력, 이동, 충돌 검사, 화면 출력을 차례로 처리했습니다. 키를 누르지 않아도 총알과 적이 각자 움직이며, 시작부터 종료까지 이어지는 게임을 완성했습니다.</blockquote>
+<details><summary>2026년 개선판</summary>당시 보고서에 다음 과제로 적은 GUI 확장과 리팩터링을 이어서 진행했습니다. 게임 규칙을 화면과 입력에서 분리해 같은 C 코드가 콘솔과 브라우저에서 실행됩니다. 개선판과 최종 코드 복원본은 AI와 함께 작성했고, 2023년 13주차 코드는 저장소에 그대로 보존했습니다.</details>
 <footer><a href="galaga/">게임 해보기 ↗</a>　<a href="https://github.com/minseo0814/console-galaga">구현·테스트 ↗</a>　<a href="https://github.com/minseo0814/console-galaga/blob/main/docs/flowcharts.md">플로우차트 ↗</a></footer></div></details></article>
 <article data-kind="solo"><details class="work"><summary><span>02</span><b>멀티미디어공학<small>컬러 영상 복원 · 2025.10.15 – 11.16</small></b><em>1인 프로젝트</em></summary><div class="body">
 <figure><div class="pair"><img src="images/work/bayer.png" alt="잡음이 있는 Bayer 단독 복원"><img src="images/work/fusion.png" alt="밝기 영상을 결합한 결과"></div><figcaption>과제 당시 비교　 Bayer 단독 21.73 dB · 밝기 결합 27.50 dB</figcaption></figure>
