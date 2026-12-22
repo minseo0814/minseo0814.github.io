@@ -74,17 +74,17 @@
 <div><h4>결과</h4><p>일곱 기능을 네 가지 모드로 통합해 보드에서 모두 동작시켰습니다. 초음파 거리는 3, 6, 9cm에서 1cm 이내 오차로 측정됐습니다.</p>
 <table><tbody><tr><th>회로 사용량</th><td>1,091 LE · 전체의 2%</td></tr><tr><th>최대 동작 주파수</th><td>115.09 MHz · 요구 50 MHz</td></tr><tr><th>Setup 여유</th><td>11.311 ns</td></tr></tbody></table>
 <p style="margin-top:16px;font-size:14px;color:var(--soft)">Verilog · Quartus Prime · ModelSim · DE10-Lite</p><footer><a href="https://github.com/minseo0814/fpga-multimode-clock">전체 코드 ↗</a>　<a href="https://github.com/minseo0814/fpga-multimode-clock/blob/main/docs/design.md">설계 문서 ↗</a></footer></div></div></div></details></article>
-<article data-kind="solo"><details class="work"><summary><span>03</span><b>멀티미디어공학<small>컬러 영상 복원 · 2025.10.15 – 11.16</small></b><em>1인 프로젝트</em></summary><div class="body">
+<article data-kind="lead team"><details class="work"><summary><span>03</span><b>항공드론 캡스톤디자인<small>SIM · Smart Interactive Mirror · 2025.09.01 – 2026.06</small></b><em>3인 팀 · 팀장</em></summary><div class="body">
+<p>얼굴·시선·운동 인식 기능을 Raspberry Pi 4B에 통합했습니다. 멀티스레딩으로 기능별 처리를 분리한 뒤에도 화면이 늦게 반응해, 사용자 접근에 따라 해상도와 처리 빈도를 바꾸는 4단계 파이프라인을 설계했습니다.</p>
+<blockquote>관찰 시간의 86.8%가 대기 상태였던 환경에서 평균 CPU 사용률은 12.4%였습니다. 모든 기능을 계속 실행할 때보다 50.5% 낮았습니다.</blockquote>
+<details><summary>인식 실험과 처리 단계</summary>대기 상태에서는 32×32 해상도로 2초에 한 번 움직임을 확인합니다. 사람이 접근하면 감지와 얼굴 인식을 거쳐 640×480, 30 fps로 전환합니다. 팀의 얼굴 인식 실험에서는 12명이 416회 시도해 참양성률 92.1%를 기록했습니다.</details>
+<footer><a href="https://github.com/minseo0814/SIM-PROJECT">구현 코드 ↗</a>　<a href="https://github.com/minseo0814/SIM-PROJECT/blob/main/docs/RESULTS.md">검증 결과 ↗</a></footer></div></details></article>
+<article data-kind="solo"><details class="work"><summary><span>04</span><b>멀티미디어공학<small>컬러 영상 복원 · 2025.10.15 – 11.16</small></b><em>1인 프로젝트</em></summary><div class="body">
 <figure><div class="pair"><img src="images/work/bayer.png" alt="잡음이 있는 Bayer 단독 복원"><img src="images/work/fusion.png" alt="밝기 영상을 결합한 결과"></div><figcaption>과제 당시 비교　 Bayer 단독 21.73 dB · 밝기 결합 27.50 dB</figcaption></figure>
 <p>GRBG 센서 샘플링을 구현하고 보간과 잡음 제거 순서를 비교했습니다. 기존 실험에서는 처리 순서와 입력 정보가 모두 달라, 이후에는 같은 컬러 복원 결과에 밝기 정보만 추가해 다시 비교했습니다.</p>
 <blockquote>보고서 예시 이미지 한 장에 잡음을 바꿔 5회 측정했습니다. 평균 PSNR은 30.71에서 34.79 dB로 높아졌습니다.</blockquote>
 <details><summary>코드 검증과 복원 한계</summary>OpenCV로 8×8 DCT를 수행하고 손실된 계수를 추정했습니다. RGB 채널 순서와 스플라인 추정값이 복사본에만 저장되는 오류를 수정했습니다. 예시 이미지에서 스플라인은 19.70 dB로 0 채우기 21.58 dB보다 낮았습니다.</details>
 <footer><a href="https://github.com/minseo0814/multimedia-image-processing">구현·테스트 ↗</a>　<a href="https://github.com/minseo0814/multimedia-image-processing/blob/main/docs/fusion-results.csv">측정 데이터 ↗</a></footer></div></details></article>
-<article data-kind="lead team"><details class="work"><summary><span>04</span><b>항공드론 캡스톤디자인<small>SIM · Smart Interactive Mirror</small></b><em>3인 팀 · 팀장</em></summary><div class="body">
-<p>얼굴·시선·운동 인식 기능을 Raspberry Pi 4B에 통합했습니다. 멀티스레딩으로 기능별 처리를 분리한 뒤에도 화면이 늦게 반응해, 사용자 접근에 따라 해상도와 처리 빈도를 바꾸는 4단계 파이프라인을 설계했습니다.</p>
-<blockquote>관찰 시간의 86.8%가 대기 상태였던 환경에서 평균 CPU 사용률은 12.4%였습니다. 모든 기능을 계속 실행할 때보다 50.5% 낮았습니다.</blockquote>
-<details><summary>인식 실험과 처리 단계</summary>대기 상태에서는 32×32 해상도로 2초에 한 번 움직임을 확인합니다. 사람이 접근하면 감지와 얼굴 인식을 거쳐 640×480, 30 fps로 전환합니다. 팀의 얼굴 인식 실험에서는 12명이 416회 시도해 참양성률 92.1%를 기록했습니다.</details>
-<footer><a href="https://github.com/minseo0814/SIM-PROJECT">구현 코드 ↗</a>　<a href="https://github.com/minseo0814/SIM-PROJECT/blob/main/docs/RESULTS.md">검증 결과 ↗</a></footer></div></details></article>
 <article id="kauvoy" data-kind="lead team"><details class="work"><summary><span>05</span><b>KAUVOY AI<small>자율주행 경로계획 · 2025.12 –</small></b><em>AI Mission 팀장</em></summary><div class="body">
 <p>2026 대학생 AI·SW 모빌리티 경진대회를 준비하며 AI·Mission팀을 이끌었습니다. MGeo 도로망에서 Dijkstra로 전역 경로를 만들고, LiDAR 관심 영역을 추려 MPPI로 장애물 회피 경로를 생성했습니다.</p>
 <p>제어팀의 LTV-MPC와 경로를 연동하고 GPS 음영 구간 주행도 구현했습니다.</p>
@@ -96,7 +96,7 @@
 <blockquote>vehicle의 최고점은 약 0.18이었습니다. 이 경우 탐지 기준을 0.35에서 0.30으로 낮춰도 통과하는 후보가 없습니다.</blockquote>
 <details><summary>실패 사례와 발표 기록</summary>사진에 없는 빨간 차와 파란 차를 각각 요청해도 박스가 4개씩 남았습니다. 색상 조건까지 충족했는지 확인하려면 실제 차량의 색과 위치를 대조해야 합니다. 2026년 6월 1일 발표했습니다.</details>
 <footer><a href="https://github.com/minseo0814/GroundingDINO-PromptSensitivity">실험 사진·노트북 ↗</a></footer></div></details></article>
-<article data-kind="lead team"><details class="work"><summary><span>07</span><b>항공ICT공학<small>ADS-B 실시간 항공기 추적</small></b><em>4인 팀 · 팀장</em></summary><div class="body">
+<article data-kind="lead team"><details class="work"><summary><span>07</span><b>항공ICT공학<small>ADS-B 실시간 항공기 추적 · 2026.04.25 – 06.08</small></b><em>4인 팀 · 팀장</em></summary><div class="body">
 <p>팀에서 RTL-SDR로 1090 MHz 항공 신호를 수신하고 Mode S DF17 메시지와 CPR 좌표를 해독해 항공기 위치를 복원했습니다. 데이터를 SQLite에 저장하고 FastAPI와 WebSocket으로 전달해 Leaflet 지도에 표시했습니다.</p><footer>RTL-SDR · SQLite · FastAPI · WebSocket</footer></div></details></article>
 </div></section>
 <section id="competitions"><h2>Competitions <sup>07</sup></h2>
