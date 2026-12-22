@@ -17,7 +17,7 @@ h1,h2,h3,p{margin:0}
 h1{font-size:clamp(60px,7.7vw,108px);line-height:1.15;font-weight:500;letter-spacing:-.065em;margin:15px 0 22px;white-space:nowrap}
 
 header p{color:#494d52;margin-bottom:26px;line-height:1.9}
-header a,#contact a,footer a,.row a{display:inline-block;font-size:15px;border-bottom:1px solid currentColor;line-height:1.6;margin-right:24px}
+header a,#contact a,footer a,.row a,#credentials li a{display:inline-block;font-size:15px;border-bottom:1px solid currentColor;line-height:1.6;margin-right:24px}
 section{padding:64px 0 90px;position:relative;border-top:1px solid var(--ink)}
 h2{font-weight:500;font-size:clamp(35px,4vw,54px);letter-spacing:-.065em;line-height:1.1;margin-bottom:42px}
 sup{font-size:15px;letter-spacing:0;vertical-align:top;line-height:2;color:var(--soft)}
