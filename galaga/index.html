@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="icon" href="data:,">
+<title>콘솔 갤러그</title>
+<style>
+:root{--ink:#19212d;--soft:#64676c;--line:#dfe1e4;--blue:#2456cf;--mono:ui-monospace,SFMono-Regular,Consolas,monospace}
+*{box-sizing:border-box}
+body{margin:0;color:var(--ink);background:#fff;font:15px/1.7 Pretendard,"Apple SD Gothic Neo","Noto Sans KR",sans-serif;word-break:keep-all}
+main{width:min(94%,960px);margin:auto;padding:22px 0 32px}
+header,.pad{display:flex;justify-content:space-between;align-items:center;gap:16px}
+h1{font-size:22px;font-weight:600;letter-spacing:-.04em;margin:0}
+#hud{font:14px var(--mono);color:var(--blue);white-space:nowrap}
+canvas{display:block;width:100%;aspect-ratio:40/27;margin:12px 0;border:1px solid var(--line);outline-offset:2px;touch-action:none}
+p{margin:0;color:var(--soft)}
+.pad{display:none;margin:12px 0}
+.pad div{display:flex;gap:10px}
+button{font:600 18px var(--mono);color:var(--ink);background:#fff;border:1px solid var(--ink);min-width:64px;height:60px;border-radius:6px;touch-action:none;user-select:none;-webkit-user-select:none}
+button:active{background:var(--blue);color:#fff}
+@media(pointer:coarse){.pad{display:flex}.keys{display:none}#hud{font-size:12px}h1{font-size:18px}}
+</style></head><body><main>
+<header><h1>콘솔 갤러그</h1><div id="hud" aria-live="off"></div></header>
+<canvas id="c" width="1200" height="810" tabindex="0" aria-label="갤러그 게임 화면"></canvas>
+<div class="pad"><div><button data-k="1" aria-label="왼쪽">←</button><button data-k="2" aria-label="오른쪽">→</button></div><button data-k="48" aria-label="시작 및 발사">발사</button></div>
+<p class="keys">이동: 방향키 또는 WASD, 발사: 스페이스, 시작: 엔터</p>
+</main>
+<script type="module">
+const W=80,H=27,S=15,c=document.getElementById('c'),x=c.getContext('2d'),hud=document.getElementById('hud');
+const src=window.GAME_WASM?Uint8Array.from(atob(window.GAME_WASM),v=>v.charCodeAt(0)):await(await fetch('game.wasm')).arrayBuffer();
+const {instance:{exports:api}}=await WebAssembly.instantiate(src,{});
+api.init(Date.now()&0xffffffff);
+const map={ArrowLeft:1,KeyA:1,ArrowRight:2,KeyD:2,ArrowUp:4,KeyW:4,ArrowDown:8,KeyS:8,Space:16,Enter:32};
+let keys=0,s=null,prev=null,acc=0,last=0,boom=[];
+addEventListener('keydown',e=>{const k=map[e.code];if(k){keys|=k;e.preventDefault()}});
+addEventListener('keyup',e=>{keys&=~(map[e.code]||0)});
+addEventListener('blur',()=>keys=0);
+c.addEventListener('pointerdown',()=>{c.focus();if(s&&s.phase!==1)keys|=32;setTimeout(()=>keys&=~32,80)});
+for(const b of document.querySelectorAll('[data-k]')){const k=+b.dataset.k;
+ b.onpointerdown=e=>{e.preventDefault();b.setPointerCapture(e.pointerId);keys|=k};b.onpointerup=b.onpointercancel=()=>keys&=~k;b.oncontextmenu=e=>e.preventDefault()}
+function step(){
+ const p=api.step(keys),a=new Int32Array(api.memory.buffer,p,8+47*3);
+ const n={phase:a[0],score:a[1],wave:a[2],lives:a[3],inv:a[4],o:[]};
+ for(let i=0;i<a[5];i++)n.o.push([a[8+i*3],a[9+i*3]/256,a[10+i*3]/256]);
+ if(s&&n.score>s.score){ // 이번 틱에 사라진 적의 위치에 파편을 그린다
+  const left=n.o.filter(o=>o[0]>2);
+  for(const o of s.o)if(o[0]>2&&!left.some(q=>q[0]===o[0]&&Math.abs(q[1]-o[1])<1.5&&Math.abs(q[2]-o[2])<1.5))boom.push([o[1],o[2],0]);
+ }
+ boom=boom.filter(b=>++b[2]<9);prev=s;s=n;
+ hud.textContent=`SCORE ${String(s.score).padStart(5,'0')}  WAVE ${s.wave}/3  LIVES ${s.lives}`;
+}
+const poly=(pts,close=true)=>{x.beginPath();pts.forEach(([a,b],i)=>i?x.lineTo(a,b):x.moveTo(a,b));if(close)x.closePath();x.fill();x.stroke()};
+function ship(){poly([[0,-20],[4,-6],[22,8],[22,12],[5,8],[4,15],[-4,15],[-5,8],[-22,12],[-22,8],[-4,-6]]);x.beginPath();x.moveTo(0,-20);x.lineTo(0,15);x.stroke()}
+const foe=[()=>{poly([[0,14],[6,2],[20,-6],[16,-12],[5,-8],[0,-13],[-5,-8],[-16,-12],[-20,-6],[-6,2]]);x.strokeRect(-3,-5,6,6)},
+ ()=>{poly([[0,12],[18,-9],[7,-5],[0,-10],[-7,-5],[-18,-9]]);x.beginPath();x.moveTo(0,-10);x.lineTo(0,12);x.stroke()},
+ ()=>{poly([[0,10],[11,0],[8,-9],[-8,-9],[-11,0]]);x.beginPath();x.moveTo(-11,0);x.lineTo(11,0);x.stroke()}];
+function draw(){
+ x.setTransform(1,0,0,1,0,0);x.fillStyle='#fff';x.fillRect(0,0,1200,810);x.fillStyle='#dfe3ea';
+ for(let i=30;i<1200;i+=30)for(let j=30;j<810;j+=30)x.fillRect(i,j,1.6,1.6);
+ x.lineWidth=1.8;x.lineJoin='round';
+ for(const [k,a,b] of s.o){x.setTransform(1,0,0,1,a*S+7,(b+1.5)*30);x.fillStyle='#fff';x.strokeStyle='#19212d';
+  if(k===0){if(s.inv>>2&1)continue;x.strokeStyle='#2456cf';ship()}
+  else if(k===1){x.fillStyle='#2456cf';x.fillRect(-1.5,-9,3,18)}
+  else if(k===2){x.strokeStyle='#c2402a';poly([[0,-7],[4,0],[0,7],[-4,0]])}
+  else foe[k-3]()}
+ x.strokeStyle='#2456cf';
+ for(const [a,b,t] of boom){x.setTransform(1,0,0,1,a*S+7,(b+1.5)*30);x.beginPath();for(let i=0;i<8;i++){const q=i*Math.PI/4;x.moveTo(Math.cos(q)*t*3,Math.sin(q)*t*3);x.lineTo(Math.cos(q)*(t*3+7),Math.sin(q)*(t*3+7))}x.stroke()}
+ x.setTransform(1,0,0,1,0,0);
+ if(s.phase!==1){const t=['엔터를 누르거나 화면을 눌러 시작','','모든 웨이브 클리어','게임 오버'][s.phase];
+  x.fillStyle='#fffffff0';x.fillRect(300,400,600,110);x.fillStyle='#19212d';x.textAlign='center';x.font='600 32px Pretendard,"Noto Sans KR",sans-serif';x.fillText(t,600,s.phase?450:466);
+  if(s.phase){x.font='22px Pretendard,"Noto Sans KR",sans-serif';x.fillStyle='#64676c';x.fillText('엔터를 누르거나 화면을 눌러 다시 시작',600,488)}}
+}
+function frame(t){acc+=Math.min(200,t-last);last=t;while(acc>=1000/30){acc-=1000/30;step()}draw();requestAnimationFrame(frame)}
+step();requestAnimationFrame(t=>{last=t;frame(t)});
+window.gameState=()=>s;
+</script></body></html>
