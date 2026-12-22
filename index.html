@@ -6,7 +6,7 @@
 <meta name="description" content="김민서의 엔지니어링 포트폴리오. 자율주행 경로계획, 임베디드 AI, 컴퓨터비전, 항공전자 프로젝트와 실험 기록.">
 <title>김민서 · Minseo Kim — Engineering Portfolio</title>
 <link rel="preload" as="font" type="font/woff2" crossorigin href="fonts/pretendard/PretendardVariable.woff2">
-<link rel="stylesheet" href="portfolio.css?v=4">
+<link rel="stylesheet" href="portfolio.css?v=5">
 </head>
 <body id="home">
 <nav><div class="wrap"><a class="brand" href="#home" aria-label="김민서 홈">M<i>K</i></a>
@@ -17,7 +17,16 @@
 <h1>Minseo <i>Kim</i></h1>
 <p>한국항공대학교에서 전자및항공전자공학을 전공합니다. <br>자율주행 경로를 설계하고, 제한된 연산 자원으로 <br>실시간 영상을 처리하는 시스템을 만듭니다.</p>
 <a href="https://github.com/minseo0814">GitHub ↗</a><a href="mailto:guykms814@naver.com">Email ↗</a></div>
-<svg id="orbit" viewBox="-240 -200 480 400" aria-hidden="true"></svg>
+<div class="study">
+<div class="modes" role="group" aria-label="도면 선택">
+<button aria-pressed="true">Wing</button><button aria-pressed="false">Airfoil</button><button aria-pressed="false">Orbit</button>
+<span id="model">NACA 2412</span></div>
+<div class="sheet">
+<svg id="draft" viewBox="0 0 600 390" role="img" aria-label="받음각에 따라 변하는 날개 투상도"></svg>
+<svg hidden id="orbit" viewBox="-240 -200 480 400" aria-hidden="true"></svg>
+</div>
+<div class="adjust"><label for="angle">받음각</label><input type="range" id="angle" min="-6" max="14" value="5" step="0.5"><output for="angle">+5.0°</output><button title="초기화" aria-label="각도 초기화">↺</button></div>
+</div>
 </header>
 <section id="profile">
 <h2>Profile</h2>
@@ -72,7 +81,7 @@
 <section id="experience"><h2>Experience</h2>
 <div class="row"><time>2025.12 –</time><div><h3>KAUVOY · AI·Mission팀 팀장</h3><p>한국항공대학교 자작자동차 동아리에서 경로계획과 장애물 회피 개발을 맡고 제어팀과 주행 시스템을 연동했습니다.</p><a href="#kauvoy">프로젝트 보기 ↑</a></div></div>
 <div class="row"><time>2026.05 – 08</time><div><h3>AIMS Lab · 학부연구생</h3><p>nuScenes 주행 장면에서 Grounding DINO와 OWLv2를 비교했습니다. 운전자의 자연어 지시와 예상 주행 경로에 따라 어떤 객체가 중요한지 평가하는 연구에 참여했습니다.</p></div></div>
-<div class="row"><time>2026.09.01 – 12.21</time><div><h3>ROBOTIS · AI RX팀</h3><p>장기현장실습으로 산업 자동화 설비의 PLC 상태 수집과 MC Protocol 3E 통신을 테스트했습니다. 상태값이 안정적으로 갱신되는지 검토하고 작업자용 HMI 관련 업무를 수행했습니다.</p></div></div></section>
+<div class="row"><time>2026.09.01 – 12.21</time><div><h3>ROBOTIS · AI RX팀</h3><p>장기현장실습으로 산업 자동화 설비의 PLC 상태 수집과 MC Protocol 3E 통신을 테스트했습니다. 상태값이 안정적으로 갱신되는지 검토하고 작업자용 HMI 관련 업무와 프론트엔드 개발을 수행했습니다.</p></div></div></section>
 <section id="education"><h2>Education</h2>
 <div class="row"><time>2020.03 – 2021.11</time><div><h3>가톨릭관동대학교</h3><p>항공운항학과 재학 이력</p></div></div>
 <div class="row"><time>2022.03 – 2027.02 예정</time><div><h3>한국항공대학교</h3><p>항공전자정보공학부 전자및항공전자공학전공 · 졸업 예정</p><strong>학점 3.98 / 4.50</strong></div></div></section>
@@ -122,4 +131,5 @@ for(let j=0;j<64;j++){
   orbit.append(ring)
 }
 </script>
+<script src="wing.js"></script>
 </body></html>
