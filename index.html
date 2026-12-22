@@ -74,7 +74,7 @@
 <div><h4>결과</h4><p>일곱 기능을 네 가지 모드로 통합해 보드에서 모두 동작시켰습니다. 초음파 거리는 3, 6, 9cm에서 1cm 이내 오차로 측정됐습니다.</p>
 <table><tbody><tr><th>회로 사용량</th><td>1,091 LE · 전체의 2%</td></tr><tr><th>최대 동작 주파수</th><td>115.09 MHz · 요구 50 MHz</td></tr><tr><th>Setup 여유</th><td>11.311 ns</td></tr></tbody></table>
 <p style="margin-top:16px;font-size:14px;color:var(--soft)">Verilog · Quartus Prime · ModelSim · DE10-Lite</p><footer><a href="https://github.com/minseo0814/fpga-multimode-clock">전체 코드 ↗</a>　<a href="https://github.com/minseo0814/fpga-multimode-clock/blob/main/docs/design.md">설계 문서 ↗</a></footer></div></div></div></details></article>
-<article data-kind="lead team"><details class="work"><summary><span>03</span><b>항공드론 캡스톤디자인<small>SIM · Smart Interactive Mirror · 2025.09.01 – 2026.06</small></b><em>3인 팀 · 팀장</em></summary><div class="body">
+<article data-kind="lead team"><details class="work"><summary><span>03</span><b>항공드론 캡스톤디자인<small>SIM · Smart Interactive Mirror · 2025.09.01 – 2026.06.17</small></b><em>3인 팀 · 팀장</em></summary><div class="body">
 <p>얼굴·시선·운동 인식 기능을 Raspberry Pi 4B에 통합했습니다. 멀티스레딩으로 기능별 처리를 분리한 뒤에도 화면이 늦게 반응해, 사용자 접근에 따라 해상도와 처리 빈도를 바꾸는 4단계 파이프라인을 설계했습니다.</p>
 <blockquote>관찰 시간의 86.8%가 대기 상태였던 환경에서 평균 CPU 사용률은 12.4%였습니다. 모든 기능을 계속 실행할 때보다 50.5% 낮았습니다.</blockquote>
 <details><summary>인식 실험과 처리 단계</summary>대기 상태에서는 32×32 해상도로 2초에 한 번 움직임을 확인합니다. 사람이 접근하면 감지와 얼굴 인식을 거쳐 640×480, 30 fps로 전환합니다. 팀의 얼굴 인식 실험에서는 12명이 416회 시도해 참양성률 92.1%를 기록했습니다.</details>
