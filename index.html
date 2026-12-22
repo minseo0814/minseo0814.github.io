@@ -6,7 +6,7 @@
 <meta name="description" content="김민서의 엔지니어링 포트폴리오. 자율주행 경로계획, 임베디드 AI, 컴퓨터비전, 항공전자 프로젝트와 실험 기록.">
 <title>김민서 · Minseo Kim — Engineering Portfolio</title>
 <link rel="preload" as="font" type="font/woff2" crossorigin href="fonts/pretendard/PretendardVariable.woff2">
-<link rel="stylesheet" href="portfolio.css?v=6">
+<link rel="stylesheet" href="portfolio.css?v=7">
 </head>
 <body id="home">
 <nav><div class="wrap"><a class="brand" href="#home" aria-label="김민서 홈">MK</a>
@@ -15,12 +15,12 @@
 <header id="about">
 <div class="intro"><small>김민서　 /　 Engineering Portfolio</small>
 <h1>Minseo Kim</h1>
-<p>한국항공대학교에서 전자및항공전자공학을 전공합니다. <br>자율주행 경로를 설계하고, 제한된 연산 자원으로 <br>실시간 영상을 처리하는 시스템을 만듭니다.</p>
+<p class="lead">AI로 빠르게 만들고, <br>실제 데이터로 확인합니다.</p>
+<p>한국항공대학교에서 전자및항공전자공학을 전공합니다.</p>
 <a href="https://github.com/minseo0814">GitHub ↗</a><a href="mailto:guykms814@naver.com">Email ↗</a></div>
 <div class="study">
-<div class="sheet">
-<svg id="draft" viewBox="0 0 600 390" role="img" aria-label="NACA 2412 날개 투상도"></svg>
-</div>
+<div id="stage" role="img" aria-label="가운데에서 걷는 사람이 컴퓨터비전, 항공드론 캡스톤디자인, DRONE × AI Challenge, AIRBUS 101, 항공ICT공학, 2026 세계장관포럼 공항 의전, KAUVOY, ROBOTIS 현장실습을 차례로 하는 반복 애니메이션"><canvas id="gl"></canvas><canvas id="notes"></canvas></div>
+<button id="play" type="button">일시정지</button>
 </div>
 </header>
 <section id="profile">
@@ -116,5 +116,5 @@ function openProject(){
 if(location.hash==='#kauvoy') openProject()
 
 </script>
-<script src="wing.js?v=6"></script>
+<script src="scenes.js?v=1"></script>
 </body></html>

@@ -136,3 +136,13 @@ header{display:block;padding:48px 0 34px}
   50% {transform: perspective(950px) rotateX(6deg) rotateY(-4deg) rotateZ(1.5deg)}
 }
 h1{word-spacing:.055em}
+
+/* Animated hero */
+.study{width:53%}
+#stage{position:relative;aspect-ratio:600/490;-webkit-mask-image:linear-gradient(90deg,transparent,#000 4%,#000 96%,transparent);mask-image:linear-gradient(90deg,transparent,#000 4%,#000 96%,transparent)}
+#stage canvas{position:absolute;inset:0;width:100%;height:100%}
+#stage.no-gl,#stage.no-gl+#play{display:none}
+#play{display:block;margin:2px 0 0 auto;font-size:13px}
+header .lead{font-size:21px;font-weight:550;line-height:1.55;color:var(--ink);margin-bottom:14px}
+header .lead br{display:inline}
+@media(max-width:740px){.study{width:100%;margin-top:30px}}
