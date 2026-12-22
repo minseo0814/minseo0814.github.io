@@ -152,3 +152,8 @@ header .lead br{display:inline}
 .path span+span{margin-top:6px}
 .path time{display:inline-block;width:204px;font-variant-numeric:tabular-nums}
 @media(max-width:660px){.path time{display:block;width:auto;line-height:1.5}.path span+span{margin-top:12px}}
+
+/* Profile statement */
+.bio p{margin:0 0 14px}
+.bio p.lead{margin:18px 0 14px;font-size:19px;font-weight:550;line-height:1.6;color:var(--ink)}
+.bio dl{margin-top:26px}
