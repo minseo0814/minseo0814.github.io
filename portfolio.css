@@ -237,3 +237,7 @@ header .lead br{display:inline}
 /* NARU */
 .flow .a1{fill:#f7f9fe;stroke:none}.flow .a2{fill:#e9effc;stroke:none}.flow .a3{fill:#d3dff8;stroke:none}
 .flow .plane{fill:#fff;stroke:#19212d;stroke-width:1.6;stroke-linejoin:round}.flow .face{fill:#fff}
+
+/* G-Lock */
+.event-more>summary a{color:var(--blue);text-decoration:underline;text-underline-offset:3px}
+.flow .gl0{fill:#f7f8fa;stroke:#b4bac4;stroke-width:1.8}.flow .gl1{fill:var(--blue);stroke:var(--blue)}.flow .glb{stroke:#fff;stroke-width:4;stroke-linecap:round}
